@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Ethics Checker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 Brand Ethics Checker</h1>
+    </header>
+
+    <div id="api-key-section" class="section">
+      <label for="api-key">Perplexity API Key:</label>
+      <input type="password" id="api-key" placeholder="Enter your API key">
+      <button id="save-key" class="btn btn-primary">Save Key</button>
+      <p class="hint">Get your API key from <a href="https://www.perplexity.ai/settings/api" target="_blank">Perplexity AI</a></p>
+    </div>
+
+    <div id="brand-section" class="section">
+      <div class="brand-input-group">
+        <label for="brand-name">Brand Name:</label>
+        <input type="text" id="brand-name" placeholder="Enter brand name or auto-detect">
+        <button id="detect-brand" class="btn btn-secondary">Auto-Detect</button>
+      </div>
+      <button id="check-brand" class="btn btn-primary btn-large">Check Brand Ethics</button>
+    </div>
+
+    <div id="loading" class="hidden">
+      <div class="spinner"></div>
+      <p>Searching for brand information...</p>
+    </div>
+
+    <div id="results" class="hidden">
+      <div id="badge-container">
+        <div id="overall-badge" class="badge">
+          <span id="badge-icon"></span>
+          <span id="badge-text"></span>
+        </div>
+      </div>
+
+      <div id="categories">
+        <div class="category" id="lawsuits-category">
+          <div class="category-header">
+            <span class="category-icon">⚖️</span>
+            <span class="category-title">Lawsuits</span>
+            <span class="category-badge" id="lawsuits-badge"></span>
+          </div>
+          <div class="category-content" id="lawsuits-content"></div>
+        </div>
+
+        <div class="category" id="greenwashing-category">
+          <div class="category-header">
+            <span class="category-icon">🌿</span>
+            <span class="category-title">Greenwashing</span>
+            <span class="category-badge" id="greenwashing-badge"></span>
+          </div>
+          <div class="category-content" id="greenwashing-content"></div>
+        </div>
+
+        <div class="category" id="supply-chain-category">
+          <div class="category-header">
+            <span class="category-icon">🔗</span>
+            <span class="category-title">Supply Chain</span>
+            <span class="category-badge" id="supply-chain-badge"></span>
+          </div>
+          <div class="category-content" id="supply-chain-content"></div>
+        </div>
+      </div>
+
+      <div id="sources" class="hidden">
+        <h3>Sources</h3>
+        <ul id="sources-list"></ul>
+      </div>
+    </div>
+
+    <div id="error" class="hidden">
+      <p id="error-message"></p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
