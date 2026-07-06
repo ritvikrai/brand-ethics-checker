@@ -127,13 +127,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     setCategoryResult('supply-chain', data.supplyChain);
 
     // Display sources if available
+    const sourcesEl = document.getElementById('sources');
+    const sourcesList = document.getElementById('sources-list');
+    
     if (data.sources && data.sources.length > 0) {
-      const sourcesEl = document.getElementById('sources');
-      const sourcesList = document.getElementById('sources-list');
       sourcesEl.classList.remove('hidden');
       sourcesList.innerHTML = data.sources.map(source => 
         `<li><a href="${source.url}" target="_blank">${source.title || source.url}</a></li>`
       ).join('');
+    } else {
+      sourcesEl.classList.add('hidden');
+      sourcesList.innerHTML = '';
     }
   }
 
