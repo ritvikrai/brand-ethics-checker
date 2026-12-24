@@ -126,14 +126,47 @@ document.addEventListener('DOMContentLoaded', async () => {
     setCategoryResult('greenwashing', data.greenwashing);
     setCategoryResult('supply-chain', data.supplyChain);
 
-    // Display sources if available
-    if (data.sources && data.sources.length > 0) {
-      const sourcesEl = document.getElementById('sources');
-      const sourcesList = document.getElementById('sources-list');
-      sourcesEl.classList.remove('hidden');
-      sourcesList.innerHTML = data.sources.map(source =>
-        `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title || source.url)}</a></li>`
-      ).join('');
+    renderSources(data.sources);
+  }
+
+  // Rebuild the sources list on every result so a later search with no
+  // citations cannot keep the previous search's links on screen.
+  function renderSources(sources) {
+    const sourcesEl = document.getElementById('sources');
+    const sourcesList = document.getElementById('sources-list');
+    const safeSources = (Array.isArray(sources) ? sources : []).filter(isRenderableSource);
+
+    sourcesList.replaceChildren();
+
+    if (safeSources.length === 0) {
+      sourcesEl.classList.add('hidden');
+      return;
+    }
+
+    sourcesEl.classList.remove('hidden');
+
+    for (const source of safeSources) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = source.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = source.title || source.url;
+      item.appendChild(link);
+      sourcesList.appendChild(item);
+    }
+  }
+
+  function isRenderableSource(source) {
+    if (!source || typeof source.url !== 'string') {
+      return false;
+    }
+
+    try {
+      const parsed = new URL(source.url);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
     }
   }
 
@@ -249,10 +282,4 @@ function extractBrandFromPage() {
   }
 
   return null;
-}
-
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
 }
