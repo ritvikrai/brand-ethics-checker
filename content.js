@@ -98,9 +98,15 @@
     const brandEl = document.querySelector('[itemprop="brand"] [itemprop="name"]');
     if (brandEl) return brandEl.textContent.trim();
     
-    const specBrand = document.querySelector('.ux-labels-values__labels:contains("Brand") + .ux-labels-values__values');
-    if (specBrand) return specBrand.textContent.trim();
-    
+    const labelEl = Array.from(document.querySelectorAll('.ux-labels-values__labels'))
+      .find(el => el.textContent.includes('Brand'));
+    if (labelEl) {
+      const specBrand = labelEl.nextElementSibling;
+      if (specBrand && specBrand.classList.contains('ux-labels-values__values')) {
+        return specBrand.textContent.trim();
+      }
+    }
+
     return null;
   }
 

@@ -131,8 +131,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       const sourcesEl = document.getElementById('sources');
       const sourcesList = document.getElementById('sources-list');
       sourcesEl.classList.remove('hidden');
-      sourcesList.innerHTML = data.sources.map(source => 
-        `<li><a href="${source.url}" target="_blank">${source.title || source.url}</a></li>`
+      sourcesList.innerHTML = data.sources.map(source =>
+        `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title || source.url)}</a></li>`
       ).join('');
     }
   }
@@ -249,4 +249,10 @@ function extractBrandFromPage() {
   }
 
   return null;
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
 }
